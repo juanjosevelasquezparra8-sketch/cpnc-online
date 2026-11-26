@@ -1,0 +1,19 @@
+$kind: http-request
+url: "{{url}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "correo": "juan@cpnc.com",
+        "password": "Cpnc2026!"
+    }
+order: 2000
+scripts:
+  - type: afterResponse
+    code: "// si el login sale bien, guarda el token para usarlo en las demas peticiones\r
+
+      if (pm.response.code === 200) { pm.collectionVariables.set(\"token_cpnc\", pm.response.json().data.token); }"
+    language: text/javascript

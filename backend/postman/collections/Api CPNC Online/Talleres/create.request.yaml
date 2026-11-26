@@ -1,0 +1,21 @@
+$kind: http-request
+url: "{{url}}/talleres/create"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "ciudad": "Tuluá",
+        "lugar": "Hotel Juan María",
+        "direccion": "Cra. 28 #27-10",
+        "fecha_inicio": "2026-12-12",
+        "fecha_fin": "2026-12-13",
+        "hora_inicio": "08:00",
+        "hora_fin": "12:00",
+        "cupo_maximo": 20,
+        "precio_individual": 350000,
+        "precio_pareja": 300000
+    }
+order: 3000

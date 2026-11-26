@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{url}}/recordatorios/update/{{id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "resultado": "cancelo"
+    }
+order: 6000

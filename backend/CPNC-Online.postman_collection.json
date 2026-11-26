@@ -1,0 +1,793 @@
+{
+  "info": {
+    "name": "Api CPNC Online",
+    "description": "Primero ejecuta Auth > login: guarda el token solo y las demás peticiones lo usan.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{token_cpnc}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "url",
+      "value": "http://localhost:3000/api"
+    },
+    {
+      "key": "id",
+      "value": "PEGA_AQUI_UN_ID"
+    },
+    {
+      "key": "token_cpnc",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/auth/register",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre_completo\": \"Juan Velasquez\",\n    \"telefono\": \"3001234567\",\n    \"correo\": \"juan@cpnc.com\",\n    \"password\": \"Cpnc2026!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "login",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/auth/login",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"correo\": \"juan@cpnc.com\",\n    \"password\": \"Cpnc2026!\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "// si el login sale bien, guarda el token para usarlo en las demas peticiones",
+                  "if (pm.response.code === 200) { pm.collectionVariables.set(\"token_cpnc\", pm.response.json().data.token); }"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "me",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/auth/me",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "auth",
+                "me"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Talleres",
+      "item": [
+        {
+          "name": "show",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/talleres/show",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "talleres",
+                "show"
+              ]
+            }
+          }
+        },
+        {
+          "name": "info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/talleres/info/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "talleres",
+                "info",
+                "{{id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/talleres/create",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "talleres",
+                "create"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"ciudad\": \"Tuluá\",\n    \"lugar\": \"Hotel Juan María\",\n    \"direccion\": \"Cra. 28 #27-10\",\n    \"fecha_inicio\": \"2026-12-12\",\n    \"fecha_fin\": \"2026-12-13\",\n    \"hora_inicio\": \"08:00\",\n    \"hora_fin\": \"12:00\",\n    \"cupo_maximo\": 20,\n    \"precio_individual\": 350000,\n    \"precio_pareja\": 300000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/talleres/update/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "talleres",
+                "update",
+                "{{id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"cupo_maximo\": 25\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/talleres/delete/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "talleres",
+                "delete",
+                "{{id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Usuarios",
+      "item": [
+        {
+          "name": "show",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/usuarios/show",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuarios",
+                "show"
+              ]
+            }
+          }
+        },
+        {
+          "name": "show asesores",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/usuarios/show?rol=asesor",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuarios",
+                "show"
+              ],
+              "query": [
+                {
+                  "key": "rol",
+                  "value": "asesor"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/usuarios/info/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuarios",
+                "info",
+                "{{id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/usuarios/create",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuarios",
+                "create"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"nombre_completo\": \"Gustavo Quintero\",\n    \"telefono\": \"3001234567\",\n    \"correo\": \"gustavo@correo.com\",\n    \"rol\": \"estudiante\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "update",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/usuarios/update/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuarios",
+                "update",
+                "{{id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"telefono\": \"3109876543\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/usuarios/delete/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "usuarios",
+                "delete",
+                "{{id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "item": [
+        {
+          "name": "show",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reservas/show",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "show"
+              ]
+            }
+          }
+        },
+        {
+          "name": "show por taller",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reservas/show?taller=PEGA_ID_TALLER",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "show"
+              ],
+              "query": [
+                {
+                  "key": "taller",
+                  "value": "PEGA_ID_TALLER"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reservas/info/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "info",
+                "{{id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/reservas/create",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "create"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"taller\": \"PEGA_ID_TALLER\",\n    \"estudiante\": \"PEGA_ID_USUARIO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "create pareja",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/reservas/create",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "create"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"taller\": \"PEGA_ID_TALLER\",\n    \"estudiante\": \"PEGA_ID_USUARIO\",\n    \"amigo\": \"PEGA_ID_OTRO_USUARIO\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "update estado",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/reservas/update/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "update",
+                "{{id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"estado\": \"confirmada\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "registrar pago",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/reservas/update/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "update",
+                "{{id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"estado\": \"asistio\",\n    \"medio_pago\": \"nequi\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/reservas/delete/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "reservas",
+                "delete",
+                "{{id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Recordatorios",
+      "item": [
+        {
+          "name": "show",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/recordatorios/show",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "recordatorios",
+                "show"
+              ]
+            }
+          }
+        },
+        {
+          "name": "show hoy (lista del asesor)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/recordatorios/show?hoy=true",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "recordatorios",
+                "show"
+              ],
+              "query": [
+                {
+                  "key": "hoy",
+                  "value": "true"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "info",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/recordatorios/info/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "recordatorios",
+                "info",
+                "{{id}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "create",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/recordatorios/create",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "recordatorios",
+                "create"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"reserva\": \"PEGA_ID_RESERVA\",\n    \"tipo\": \"llamada\",\n    \"fecha_programada\": \"2026-12-11\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "update confirmo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/recordatorios/update/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "recordatorios",
+                "update",
+                "{{id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"resultado\": \"confirmo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "update cancelo",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{url}}/recordatorios/update/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "recordatorios",
+                "update",
+                "{{id}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n    \"resultado\": \"cancelo\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "delete",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{url}}/recordatorios/delete/{{id}}",
+              "host": [
+                "{{url}}"
+              ],
+              "path": [
+                "recordatorios",
+                "delete",
+                "{{id}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Health",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{url}}/health",
+          "host": [
+            "{{url}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      }
+    }
+  ]
+}

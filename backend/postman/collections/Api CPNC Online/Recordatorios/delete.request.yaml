@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{url}}/recordatorios/delete/{{id}}"
+method: DELETE
+order: 7000

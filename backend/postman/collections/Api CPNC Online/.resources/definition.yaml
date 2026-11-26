@@ -1,0 +1,10 @@
+$kind: collection
+description: "API de CPNC Online. Primero ejecuta Auth > login: guarda el token solo y las demas peticiones lo usan."
+auth:
+  type: bearer
+  credentials:
+    token: "{{token_cpnc}}"
+variables:
+  url: http://localhost:3000/api
+  id: PEGA_AQUI_UN_ID
+  token_cpnc: ""

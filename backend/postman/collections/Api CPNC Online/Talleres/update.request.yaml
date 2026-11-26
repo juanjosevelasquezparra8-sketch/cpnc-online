@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{url}}/talleres/update/{{id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "cupo_maximo": 25
+    }
+order: 4000

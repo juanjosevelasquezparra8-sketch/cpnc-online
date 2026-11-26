@@ -1,0 +1,6 @@
+$kind: http-request
+url: "{{url}}/usuarios/show?rol=asesor"
+method: GET
+queryParams:
+  rol: asesor
+order: 2000

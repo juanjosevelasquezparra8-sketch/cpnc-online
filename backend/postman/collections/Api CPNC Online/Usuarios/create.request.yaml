@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{url}}/usuarios/create"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "nombre_completo": "Gustavo Quintero",
+        "telefono": "3001234567",
+        "correo": "gustavo@correo.com",
+        "rol": "estudiante"
+    }
+order: 4000

@@ -1,0 +1,13 @@
+$kind: http-request
+url: "{{url}}/reservas/update/{{id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "estado": "asistio",
+        "medio_pago": "nequi"
+    }
+order: 7000

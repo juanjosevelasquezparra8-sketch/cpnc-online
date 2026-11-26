@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{url}}/reservas/create"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "taller": "PEGA_ID_TALLER",
+        "estudiante": "PEGA_ID_USUARIO",
+        "amigo": "PEGA_ID_OTRO_USUARIO"
+    }
+order: 5000

@@ -1,0 +1,20 @@
+{
+  "name": "cpnc-backend",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "API de CPNC Online (reservas de talleres de carpinteria)",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "nodemon --env-file=.env src/server.js",
+    "start": "node --env-file=.env src/server.js",
+    "seed": "node --env-file=.env scripts/datos-prueba.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.9.0",
+    "nodemon": "^3.1.14"
+  }
+}

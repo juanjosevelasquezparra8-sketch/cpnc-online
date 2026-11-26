@@ -1,0 +1,12 @@
+$kind: http-request
+url: "{{url}}/usuarios/update/{{id}}"
+method: PUT
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "telefono": "3109876543"
+    }
+order: 5000

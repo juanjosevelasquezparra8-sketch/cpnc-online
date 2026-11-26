@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{url}}/talleres/info/{{id}}"
+method: GET
+order: 2000

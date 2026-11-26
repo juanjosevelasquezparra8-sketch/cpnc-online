@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{url}}/reservas/delete/{{id}}"
+method: DELETE
+order: 8000

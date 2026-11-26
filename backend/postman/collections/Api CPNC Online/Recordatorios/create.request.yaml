@@ -1,0 +1,14 @@
+$kind: http-request
+url: "{{url}}/recordatorios/create"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "reserva": "PEGA_ID_RESERVA",
+        "tipo": "llamada",
+        "fecha_programada": "2026-12-11"
+    }
+order: 4000

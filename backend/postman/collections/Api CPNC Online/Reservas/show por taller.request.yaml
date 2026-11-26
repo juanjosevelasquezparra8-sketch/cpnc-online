@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{url}}/reservas/show?taller=PEGA_ID_TALLER"
+method: GET
+order: 2000

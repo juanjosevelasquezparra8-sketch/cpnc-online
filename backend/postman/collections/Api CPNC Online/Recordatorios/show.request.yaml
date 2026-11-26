@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{url}}/recordatorios/show"
+method: GET
+order: 1000

@@ -1,0 +1,4 @@
+$kind: http-request
+url: "{{url}}/usuarios/delete/{{id}}"
+method: DELETE
+order: 6000

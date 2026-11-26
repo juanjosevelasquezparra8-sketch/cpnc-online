@@ -1,0 +1,15 @@
+$kind: http-request
+url: "{{url}}/auth/register"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: json
+  content: |-
+    {
+        "nombre_completo": "Juan Velasquez",
+        "telefono": "3001234567",
+        "correo": "juan@cpnc.com",
+        "password": "Cpnc2026!"
+    }
+order: 1000
